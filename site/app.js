@@ -25,16 +25,20 @@
   // Each CAD frame can be decoded independently, in either direction.
   const sources = {stack: [], install: [], travel: []};
   const requested = new Set(), cache = new Map();
+  const sliders = [$('.scrubber', hero), $('.scrubber', assembly), $('#travel-control')];
+  // The pinion and skid close-ups each have 90 frames instead of 60.
+  const stepStarts = [0, 60, 120, 180, 240, 330];
+  const focus = [0, 72, 142, 196, 306, 384, 420];
   const scenes = ['stack','install','travel'].map((name, i) => {
     const canvas = $('canvas', stories[i]);
-    return {name, canvas, ctx: canvas.getContext('2d'), max: [191,180,130][i],
+    return {name, canvas, ctx: canvas.getContext('2d'), max: Number(sliders[i].max),
             desired: -1, shown: -1, direction: 1};
   });
   function loadScene(id) {
     if (window.offlineMotion || requested.has(id)) return;
     requested.add(id);
     const tag = document.createElement('script');
-    tag.src = 'site/' + id + '.js';
+    tag.src = 'site/' + id + '.js' + (id.startsWith('install') ? '?v=421' : '');
     tag.onload = () => tag.remove();
     tag.onerror = () => {
       tag.remove();
@@ -43,13 +47,23 @@
     };
     document.head.append(tag);
   }
+  // Stream seven packets. A direct step selection requests its own packet first.
+  function loadAssembly(frame) {
+    if (window.offlineMotion || frame < 0 || frame > scenes[1].max) return;
+    const packet = Math.min(6, Math.floor(frame / 60));
+    loadScene(packet ? 'install-' + (packet + 1) : 'install');
+  }
   window.storeFrames = (name, start, frames) => {
     frames.forEach((url, index) => { sources[name][start + index] = url; });
     const scene = scenes.find(item => item.name === name);
     if (scene.desired >= start && scene.desired < start + frames.length) paint(scene);
   };
   function draw(scene, i, image) {
-    if (scene.shown === i || scene.desired !== i) return;
+    if (scene.shown === i) return;
+    // During fast scrolling a decoded intermediate frame can still be useful.
+    // Never let a late callback pull the animation away from its target.
+    if (scene.desired !== i && (scene.name !== 'install' || scene.shown < 0 ||
+        (i - scene.shown) * (scene.desired - i) <= 0)) return;
     const {ctx, canvas} = scene;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(image, 0, 0);
@@ -76,18 +90,22 @@
   function paint(scene) {
     const i = scene.desired;
     const intro = scene.name === 'stack' && i < 24;
-    loadScene(intro ? 'intro' : scene.name);
+    if (scene.name === 'install') {
+      loadAssembly(i);
+      loadAssembly(i + 36 * scene.direction);
+      if (i > 365) loadScene('travel');
+    } else {
+      loadScene(intro ? 'intro' : scene.name);
+    }
     if (!sources[scene.name][i]) return;
     decode(scene, i);
-    decode(scene, i + scene.direction);
-    decode(scene, i + scene.direction * 2);
+    const ahead = scene.name === 'install' ? 4 : 2;
+    for (let j = 1; j <= ahead; j++) decode(scene, i + j * scene.direction);
+    if (scene.name === 'install') decode(scene, i - scene.direction);
     // Start on a small packet and prefetch the next chapter near its entrance.
     if (intro) loadScene('stack');
-    if (i > scene.max * .7 && scene.name !== 'travel') {
-      loadScene(scene.name === 'stack' ? 'install' : 'travel');
-    }
+    if (scene.name === 'stack' && i > scene.max * .6) loadAssembly(0);
   }
-  const sliders = [$('.scrubber', hero), $('.scrubber', assembly), $('#travel-control')];
   const stops = $$('.stops button', hero);
   const stages = stops.map(button => Number(button.dataset.frame));
   const steps = $$('.glass li'), nextStep = $('.next', assembly), prevStep = $('.prev', assembly);
@@ -124,7 +142,7 @@
       });
     }
     if (index === 1) {
-      selectStep(Math.min(5, Math.floor(frame / 30)));
+      selectStep(stepStarts.filter(start => frame >= start).length - 1);
       nextStep.disabled = frame === scene.max;
       prevStep.disabled = frame === 0;
     }
@@ -145,7 +163,25 @@
   // All inputs set the native page position. No wheel interception, so touch,
   // the scrollbar, trackpads, keyboard navigation and deep links stay in sync.
   const ranges = [], positions = [null, null, null, null];
-  let task = 0, lastTime = 0;
+  let task = 0, lastTime = 0, assemblySpeed = 0;
+  // Critically damp wheel notches, without changing native page scrolling.
+  function followAssembly(current, target, dt) {
+    const distance = current - target;
+    if (reduced.matches || Math.abs(distance) < .00025 || Math.abs(distance) > .65) {
+      assemblySpeed = 0;
+      return target;
+    }
+    if (distance * assemblySpeed > 0) assemblySpeed = 0;
+    const rate = 1 / 52, decay = Math.exp(-rate * dt);
+    const slope = assemblySpeed + rate * distance;
+    const remaining = (distance + slope * dt) * decay;
+    if (remaining * distance <= 0) {
+      assemblySpeed = 0;
+      return target;
+    }
+    assemblySpeed = (assemblySpeed - slope * rate * dt) * decay;
+    return target + remaining;
+  }
   function schedule() { if (!task) task = requestAnimationFrame(update); }
   function measure() {
     deckDistance = Math.max(0, deck.offsetWidth - features.clientWidth);
@@ -159,7 +195,8 @@
   }
   function update(time) {
     task = 0;
-    const alpha = reduced.matches ? 1 : 1 - Math.exp(-Math.min(34, time - lastTime || 16) / 56);
+    const dt = Math.min(34, time - lastTime || 16);
+    const alpha = reduced.matches ? 1 : 1 - Math.exp(-dt / 56);
     lastTime = time;
     let selected = 0;
     for (const [index, story] of stories.entries()) {
@@ -173,7 +210,8 @@
       const target = clamp(offset / span);
       const current = positions[index] ?? target;
       const delta = target - current;
-      const fraction = Math.abs(delta) < .0006 || Math.abs(delta) > .65 ? target : current + delta * alpha;
+      const fraction = index === 1 ? followAssembly(current, target, dt)
+        : Math.abs(delta) < .0006 || Math.abs(delta) > .65 ? target : current + delta * alpha;
       positions[index] = fraction;
       if (fraction !== target) schedule();
       if (index === 3) cards(fraction);
@@ -191,6 +229,10 @@
   function go(index, fraction, instant = false) {
     const {start, span} = ranges[index];
     const value = clamp(fraction);
+    if (index === 1) {
+      loadAssembly(Math.round(value * scenes[1].max));
+      assemblySpeed = 0;
+    }
     if (instant) positions[index] = value;
     window.scrollTo({top: start + span * value, behavior: instant || reduced.matches ? 'instant' : 'smooth'});
     schedule();
@@ -206,17 +248,16 @@
     if (frame) go(0, frame / 191);
     else go(1, 0);
   });
-  const focus = [0, 36, 71, 98, 142, 168, 180];
   steps.forEach((step, index) => {
-    $('button', step).addEventListener('click', () => go(1, focus[index] / 180));
+    $('button', step).addEventListener('click', () => go(1, focus[index] / scenes[1].max));
   });
   prevStep.addEventListener('click', () => {
     const frame = focus.slice().reverse().find(f => f < scenes[1].desired);
-    go(1, (frame ?? 0) / 180);
+    go(1, (frame ?? 0) / scenes[1].max);
   });
   nextStep.addEventListener('click', () => {
     const frame = focus.find(f => f > scenes[1].desired);
-    go(1, (frame ?? 180) / 180);
+    go(1, (frame ?? scenes[1].max) / scenes[1].max);
   });
   presets.forEach(btn => btn.addEventListener('click', () => go(2, Number(btn.dataset.height) / 130)));
   nextCard.addEventListener('click', () => go(3, (cardPosition + cardPitch) / deckDistance));

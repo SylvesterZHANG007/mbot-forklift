@@ -1,4 +1,4 @@
-# Build Lamborghini Fork for the UMich MBot Classic
+# Build LamborMBot Fork for the UMich MBot Classic
 
 [Project overview](../README.md) · [Clearance study](clearance.md)
 

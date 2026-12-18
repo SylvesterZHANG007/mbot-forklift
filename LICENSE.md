@@ -1,8 +1,8 @@
-# Lamborghini Fork · Authorship and licensing
+# LamborMBot Fork · Authorship and licensing
 
 Copyright © 2026 SylvesterZHANG007.
 
-Lamborghini Fork is an independent attachment for the University of Michigan’s MBot Classic. The name refers to the yellow and black colour scheme. Lamborghini has no affiliation with this project. The mechanical drawings and source use the revision identifier F125H.
+LamborMBot Fork is an independent attachment for the University of Michigan’s MBot Classic. The name refers to the yellow and black colour scheme and the MBot platform. Lamborghini has no affiliation with this project. The mechanical drawings and source use the revision identifier F125H.
 
 ## Hardware
 

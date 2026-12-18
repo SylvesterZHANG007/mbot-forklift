@@ -1,4 +1,4 @@
-# Lamborghini Fork · MBot Forklift
+# LamborMBot Fork · MBot Forklift
 
 I designed this dual-servo forklift for the **University of Michigan’s MBot Classic**. Two horizontal servos fit beside the LiDAR and lift a common carriage through **130 mm** of vertical travel. The attachment uses five printed parts and the robot’s existing mounting holes.
 
@@ -11,9 +11,9 @@ I designed this dual-servo forklift for the **University of Michigan’s MBot Cl
 
 **[Explore the interactive project](https://sylvesterzhang007.github.io/mbot-forklift/)** · [Browse the hardware](hardware/)
 
-Scroll to pick up a pallet, place it on a second block and back away. The assembly guide has six selectable steps. Use the travel control to inspect each millimetre of lift. Open `index.html` locally from the project folder to explore the same animations.
+Scroll to pick up a pallet, place it on a second block and back away. In the [six-step assembly guide](https://sylvesterzhang007.github.io/mbot-forklift/#assembly), scroll in either direction or select a step to inspect it. The last two steps zoom in on the pinions and the adjustable skid. Use the travel control to inspect each millimetre of lift. Open `index.html` locally from the project folder to explore the same animations.
 
-The yellow and black finish reminded me of a Lamborghini. I named the attachment **Lamborghini Fork** and kept **F125H** as its CAD revision identifier. This independent project has no affiliation with Lamborghini.
+The yellow and black finish reminded me of a Lamborghini, so I combined **Lambor** and **MBot** to name the attachment **LamborMBot Fork**. **F125H** is the CAD revision. This independent project has no affiliation with Lamborghini.
 
 [Build guide](docs/build.md) · [CAD and print files](hardware/) · [Geometry source](src/) · [Clearance calculation](docs/clearance.md)
 

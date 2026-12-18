@@ -55,7 +55,7 @@ canvas{width:100%;height:auto;display:block;background-position:center;backgroun
 .scrubber{--pct:0%;appearance:none;width:100%;min-width:0;height:34px;background:linear-gradient(to right,var(--ink) var(--pct),#1422352b var(--pct)) center/100% 3px no-repeat}
 .scrubber::-webkit-slider-thumb{appearance:none;width:14px;height:14px;background:var(--gold);border-radius:50%;border:2px solid var(--ink)}
 .scrubber::-moz-range-thumb{width:11px;height:11px;background:var(--gold);border-radius:50%;border:2px solid var(--ink)}
-.assembly{--run:max(2560px,375svh)}
+.assembly{--run:max(4480px,660svh)}
 .assembly .pin{background:radial-gradient(ellipse 26% 43% at 91% 28%,#ffe97566,transparent),radial-gradient(ellipse 30% 45% at 87% 88%,#b8cff485,transparent),var(--paper)}
 h2{font-size:clamp(42px,5vw,114px);line-height:1.02;letter-spacing:-.065em}
 .assembly h2{position:absolute;top:calc(var(--nav) + 4.5svh);left:var(--side);font-size:clamp(35px,3.6vw,76px);pointer-events:none}
@@ -63,7 +63,7 @@ h2{font-size:clamp(42px,5vw,114px);line-height:1.02;letter-spacing:-.065em}
 .glass{position:absolute;top:calc(50% + var(--nav)*.5);transform:translateY(-50%);right:3.8vw;width:clamp(310px,27vw,460px);padding:clamp(19px,1.75vw,36px);border-radius:clamp(20px,1.85vw,36px);background:#ffffff82;border:1px solid #ffffffef;box-shadow:0 25px 70px #2e43611a,0 4px 18px #14243d08;backdrop-filter:blur(25px) saturate(155%);-webkit-backdrop-filter:blur(25px) saturate(155%)}
 .sub{display:flex;justify-content:space-between;align-items:center;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:clamp(11px,.89vw,16px);color:#515f72}
 .glass ol{list-style:none;padding:0;margin:1em 0;display:grid;gap:clamp(3px,.5svh,9px)}
-.glass li{border-radius:13px}
+.glass li{border-radius:13px;transition:background-color .18s ease}
 .glass li.active{background:var(--gold)}
 .glass li:not(.active):hover{background:#ffffffbd}
 .glass li button{border-radius:13px;display:flex;align-items:center;gap:1em;width:100%;font-weight:650;font-size:clamp(16px,1.28vw,23px);letter-spacing:-.03em;padding:clamp(11px,1.6svh,22px) .78em;text-align:left}
@@ -71,6 +71,12 @@ h2{font-size:clamp(42px,5vw,114px);line-height:1.02;letter-spacing:-.065em}
 .active b{color:var(--ink)}
 .glass li p{display:none;font-size:clamp(14px,1.02vw,18px);line-height:1.42;letter-spacing:-.01em;padding:0 1.05em 1em}
 .glass li.active p{display:block}
+@supports (interpolate-size:allow-keywords){
+ @media(min-width:801px) and (min-aspect-ratio:4/5){
+  .glass li p{interpolate-size:allow-keywords;display:block;overflow:hidden;height:auto;transition:height .2s ease,padding-bottom .2s ease,opacity .15s ease}
+  .glass li:not(.active) p{height:0;padding-bottom:0;opacity:0;visibility:hidden}
+ }
+}
 .step-tools,.arrows,.presets{gap:12px}
 .step-tools{border-top:1px solid #1017261f;padding-top:1em}
 .step-tools .circle{width:40px;height:40px;font-size:21px}
@@ -159,6 +165,9 @@ footer .brand{font-size:17px}
 }
 @media(max-width:410px){
  .bar{gap:9px}.brand{font-size:16px}.github{font-size:12px;gap:6px;padding:.68em .9em}.github svg{width:12px}
+}
+@media(max-width:360px){
+ .bar .brand{font-size:14px;gap:.45em}.bar{gap:6px}.github{padding:.65em .75em}
 }
 @media(max-height:570px) and (orientation:landscape){
  :root,.bar{--nav:47px}.brand{font-size:15px}.github{padding:.45em .9em}
