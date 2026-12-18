@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lamborghini Fork · MBot Forklift</title>
+<meta name="description" content="An independent, dual-servo forklift designed by Sylvester for the University of Michigan MBot. Scroll through a stacking cycle, assemble the lift and explore its 130 mm stroke.">
+<meta name="theme-color" content="#f1f4f7">
+<meta property="og:title" content="Lamborghini Fork · MBot Forklift">
+<meta property="og:description" content="A five-part lift for UMich’s MBot Classic. Explore the pickup, assembly and fork travel.">
+<meta property="og:image" content="https://sylvesterzhang007.github.io/mbot-forklift/site/stack.webp">
+<link rel="icon" href="site/mark.svg" type="image/svg+xml">
+<link rel="preload" href="site/space-grotesk.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="site/style.css">
+<script defer src="site/app.js"></script>
+<script defer src="site/download.js"></script>
+</head>
+<body>
+<header class="bar">
+<a href="#overview" class="brand" aria-label="Lamborghini Fork home"><img src="site/mark.svg" width="39" height="39" alt=""><span>Lamborghini <strong>Fork</strong></span></a>
+<nav id="navigation" aria-label="Main navigation">
+<a href="#overview" aria-current="location">Overview</a>
+<a href="#assembly">Assembly</a>
+<a href="#travel">Fork travel</a>
+<a href="#features">Features</a>
+<a href="#files">Design files</a>
+</nav>
+<a class="github" href="https://github.com/SylvesterZHANG007/mbot-forklift" aria-label="GitHub repository">GitHub <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
+<button id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation"><span></span><span></span></button>
+</header>
+<main>
+<section class="story hero" id="overview" aria-labelledby="headline">
+<div class="pin">
+<div class="hero-floor"></div>
+<div class="stage stack-stage">
+<canvas width="1280" height="900" role="img" aria-label="MBot drives forward, lifts the first pallet, sets it on the second, withdraws and lowers the empty forks."></canvas>
+</div>
+<h1 id="headline">MBot<br>Forklift<span>.</span></h1>
+<div class="hero-controls">
+<button class="circle advance" title="Advance the stacking sequence" aria-label="Advance the stacking sequence"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v19M4 13l8 8 8-8"/></svg></button>
+<div class="timeline">
+<input aria-label="Scrub the stacking sequence" class="scrubber" type="range" min="0" max="191" value="0">
+<div class="stops" role="group" aria-label="Stacking positions">
+<button data-frame="0" aria-label="Start over" title="Start over"></button>
+<button data-frame="36" aria-label="Insert the forks" title="Insert the forks"></button>
+<button data-frame="78" aria-label="Raise the pallet" title="Raise the pallet"></button>
+<button data-frame="104" aria-label="Align the blocks" title="Align the blocks"></button>
+<button data-frame="126" aria-label="Set down the load" title="Set down the load"></button>
+<button data-frame="156" aria-label="Back away" title="Back away"></button>
+<button data-frame="191" aria-label="Lower the empty forks" title="Lower the empty forks"></button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="story assembly" id="assembly" aria-labelledby="assembly-title">
+<div class="pin">
+<div class="stage install-stage">
+<canvas width="1344" height="960" role="img" aria-label="Interactive assembly of the two drives, mast, racks, carriage, pinions and skid on the MBot."></canvas>
+</div>
+<h2 id="assembly-title">Assembly<span>.</span></h2>
+<aside class="glass">
+<div class="sub"><span>Assembly guide</span><output id="step-count">01 / 06</output></div>
+<ol>
+<li><button type="button"><b>01</b>Fit the servos</button><p>Seat a nut in each front foot. Slide the servos into the brackets with the horns facing out. Bracket A goes on the display side.</p></li>
+<li><button type="button"><b>02</b>Mount the mast</button><p>Use the second hole in from each edge on both decks. Fasten both feet of each bracket. Leave the outer knobs free.</p></li>
+<li><button type="button"><b>03</b>Insert the racks</button><p>Guide each rack down from the top, narrow end first, with the teeth facing the rear of the MBot.</p></li>
+<li><button type="button"><b>04</b>Attach the forks</button><p>Level the racks. Secure the carriage with two screws per end and check the full stroke by hand.</p></li>
+<li><button type="button"><b>05</b>Fit the pinions</button><p>Zero both servos. Seat one 30-tooth pinion directly on each horn. Verify that both sides rise together.</p></li>
+<li><button type="button"><b>06</b>Adjust the skid</button><p>Clamp the skid under the front deck. Adjust the inner screws for a 0.5 mm unloaded gap under both pads.</p></li>
+</ol>
+<div class="step-tools">
+<button class="circle prev" aria-label="Previous assembly step">←</button>
+<input aria-label="Scrub the assembly" class="scrubber" type="range" min="0" max="180" value="0">
+<button class="circle next" aria-label="Next assembly step">→</button>
+</div>
+</aside>
+</div>
+</section>
+<section class="story travel" id="travel" aria-labelledby="travel-title">
+<div class="pin">
+<div class="travel-copy">
+<h2 id="travel-title">Fork travel<span>.</span></h2>
+<div class="measure"><output id="reading" for="travel-control">0</output><span>mm</span></div>
+<p>Scroll to raise or lower the forks.</p>
+<div class="presets"><button data-height="0">0 mm</button><button data-height="65">65 mm</button><button data-height="130">130 mm</button></div>
+</div>
+<div class="stage travel-stage">
+<canvas width="1000" height="1000" role="img" aria-label="Side view of the rack and pinion drive and fork carriage"></canvas>
+<div class="rule"><span>130</span><span>0</span><i></i>
+<input id="travel-control" type="range" aria-label="Set fork travel in millimetres" min="0" max="130" value="0"></div>
+</div>
+</div>
+</section>
+<section class="story features" id="features" aria-labelledby="features-title">
+<div class="pin">
+<div class="feature-top">
+<div><div class="sub">Design advantages</div><h2 id="features-title">Built for the UMich MBot<span>.</span></h2></div>
+<div class="arrows"><button class="circle prev" aria-label="Previous design feature">←</button><button class="circle next" aria-label="Next design feature">→</button></div>
+</div>
+<div class="deck">
+<article><div class="photo"><img src="site/drive.webp" alt="Yellow pinion and black rack driven by a horizontal servo"></div>
+<h3>Lift from both sides</h3><p>One servo drives each end of the carriage. Sharing the lift reduces the tendency of an uneven load to twist the forks against the guides.</p></article>
+<article><div class="photo"><img src="site/bracket.webp" alt="Servo bracket with two reinforced mounting feet"></div>
+<h3>Keep the servos inside</h3><p>Both XL330s lie flat beside the LiDAR, inside the deck outline. Two mounting points brace each bracket without taking up the outer post holes.</p></article>
+<article><div class="photo"><img src="site/mast.webp" alt="One-piece mast with flat guide faces and a crossbar"></div>
+<h3>Print flat, replace one part</h3><p>The rails and crossbar rest on the print bed together. Each bracket prints separately on its four-hole face and can be replaced on its own.</p></article>
+<article><div class="photo"><img src="site/fork.webp" alt="Two tapered fork tines on a single carriage"></div>
+<h3>Follow the pallet geometry</h3><p>The tapered tines enter two measured 33 × 15 mm openings. At 110 mm insertion, the raised tips extend 10 mm beyond the pallet.</p></article>
+<article><div class="photo"><img src="site/skid.webp" alt="Adjustable front skid with two rounded contact pads"></div>
+<h3>Limit forward pitch</h3><p>Two adjustable pads under the front deck catch the chassis as it tips forward. The nominal unloaded gap is 0.5 mm, so the pads clear a level floor.</p></article>
+</div>
+<div class="page-line"><i></i></div>
+</div>
+</section>
+<section id="files" aria-labelledby="files-title">
+<div class="real"><img loading="lazy" src="docs/prototype.jpg" alt="The assembled MBot forklift on a wooden surface"></div>
+<div class="download">
+<div class="sub">Open hardware</div>
+<h2 id="files-title">Design files<span>.</span></h2>
+<p>I designed this lift for the University of Michigan’s MBot Classic. The yellow and black finish reminded me of a Lamborghini, so I named it Lamborghini Fork. This independent project has no affiliation with Lamborghini.</p>
+<a class="primary" data-bundle="hardware" href="https://github.com/SylvesterZHANG007/mbot-forklift/tree/main/hardware">Download hardware <span>↓</span></a>
+<div class="links">
+<a href="https://github.com/SylvesterZHANG007/mbot-forklift/blob/main/docs/build.md">Hardware list &amp; build guide<span>↗</span></a>
+<a data-bundle="step" href="https://github.com/SylvesterZHANG007/mbot-forklift/tree/main/hardware">STEP models<span>05 ↓</span></a>
+<a data-bundle="stl" href="https://github.com/SylvesterZHANG007/mbot-forklift/tree/main/hardware">Printable STL files<span>05 ↓</span></a>
+<a data-bundle="plates" href="https://github.com/SylvesterZHANG007/mbot-forklift/tree/main/hardware">3MF print plates<span>03 ↓</span></a>
+<a data-bundle="src" href="https://github.com/SylvesterZHANG007/mbot-forklift/tree/main/src">Python geometry source<span>↓</span></a>
+</div></div>
+</section>
+</main>
+<footer><a href="#overview" class="brand"><img src="site/mark.svg" alt="" height="29" width="29">Lamborghini Fork</a>
+<a href="https://github.com/SylvesterZHANG007/mbot-forklift/blob/main/LICENSE.md">Licences &amp; credits ↗</a>
+<a class="sign" href="https://github.com/SylvesterZHANG007">designed by sylvester.</a></footer>
+</body>
+</html>
